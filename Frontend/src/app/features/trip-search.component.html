@@ -1,0 +1,76 @@
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">YOUR NEXT JOURNEY STARTS HERE</p>
+    <h1>Good trips.<br /><span>Great memories.</span></h1>
+    <p class="hero-subtitle">Find your seat, take the scenic route, and enjoy the ride with Dr. Travels.</p>
+    <div class="trust-row"><span>✓ Easy booking</span><span>✓ Comfortable rides</span><span>✓ Trusted drivers</span></div>
+  </div>
+  <div class="search-panel">
+    <div class="panel-heading">
+      <div><p class="eyebrow">PLAN YOUR TRIP</p><h2>Where to next?</h2></div>
+      <span class="route-icon" aria-hidden="true">↗</span>
+    </div>
+    <form class="search-form" (ngSubmit)="searchTrips()">
+      <label>From
+        <input name="from" [(ngModel)]="from" placeholder="Leaving from" autocomplete="address-level2" />
+      </label>
+      <label>To
+        <input name="to" [(ngModel)]="to" placeholder="Going to" autocomplete="address-level2" />
+      </label>
+      <label>Travel date
+        <input name="date" type="date" [min]="today" [(ngModel)]="travelDate" />
+      </label>
+      <button class="button button-primary search-button" type="submit" [disabled]="loading">
+        {{ loading ? 'Searching…' : 'Search trips' }} <span aria-hidden="true">→</span>
+      </button>
+    </form>
+  </div>
+</section>
+
+<section class="page-section results-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">YOUR OPTIONS</p><h2>{{ from || to ? 'Trips that match' : 'Popular trips' }}</h2></div>
+    <span class="result-count" *ngIf="routes.length">{{ routes.length }} trips available</span>
+  </div>
+  <div class="notice" [class.notice-error]="notice.type === 'error'" [class.notice-success]="notice.type === 'success'" role="alert" *ngIf="notice">{{ notice.message }}</div>
+  <div class="empty-state" *ngIf="!loading && !routes.length">
+    <span class="empty-icon" aria-hidden="true">⌁</span>
+    <h3>No trips found just yet</h3>
+    <p>Try a different city or date. New journeys are added regularly.</p>
+  </div>
+  <div class="trip-list" *ngIf="routes.length">
+    <article class="trip-card" *ngFor="let route of routes">
+      <div class="trip-main">
+        <div class="trip-time">
+          <strong>{{ route.departureAt | date:'shortTime' }}</strong>
+          <span>{{ route.origin }}</span>
+        </div>
+        <div class="trip-line"><span></span><small>{{ route.duration }}</small><span></span></div>
+        <div class="trip-time destination">
+          <strong>{{ route.departureAt | date:'shortTime' }}</strong>
+          <span>{{ route.destination }}</span>
+        </div>
+      </div>
+      <div class="trip-details">
+        <span class="vehicle"><span aria-hidden="true">▰</span> {{ route.vehicle }}</span>
+        <span>Driver {{ route.driverName }}</span>
+        <span>{{ route.availableSeats }} seats left</span>
+      </div>
+      <div class="trip-book">
+        <div class="fare"><span>From</span><strong>{{ route.price | currency:'INR':'symbol-narrow':'1.0-0' }}</strong><small>per seat</small></div>
+        <label class="seat-picker">Seats
+          <select [name]="'seats-' + route._id" [(ngModel)]="seatCounts[route._id]">
+            <option *ngFor="let count of seatOptions(route.availableSeats)" [ngValue]="count">{{ count }}</option>
+          </select>
+        </label>
+        <button class="button button-primary" [disabled]="loading" (click)="bookTrip(route)">Book trip <span aria-hidden="true">→</span></button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="benefits">
+  <article><span class="benefit-icon" aria-hidden="true">◎</span><h3>Simple by design</h3><p>Search, choose your seat, and book in just a few easy steps.</p></article>
+  <article><span class="benefit-icon" aria-hidden="true">↗</span><h3>Made for the journey</h3><p>Find comfortable rides and clear trip details before you go.</p></article>
+  <article><span class="benefit-icon" aria-hidden="true">♡</span><h3>Travel with confidence</h3><p>Your upcoming trips and bookings are always easy to find.</p></article>
+</section>

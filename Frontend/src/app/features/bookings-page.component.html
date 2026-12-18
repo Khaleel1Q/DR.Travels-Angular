@@ -1,0 +1,73 @@
+<section class="page-section bookings-section">
+  <div class="section-heading">
+    <div><p class="eyebrow">{{ isAdmin ? 'UPCOMING TRAVEL' : 'YOUR TRAVEL HISTORY' }}</p><h2>{{ isAdmin ? 'Booking management' : 'My bookings' }}</h2></div>
+    <button class="button button-outline" (click)="navigate.emit('search')">Find another trip</button>
+  </div>
+  <div class="notice" [class.notice-error]="notice.type === 'error'" [class.notice-success]="notice.type === 'success'" role="alert" *ngIf="notice">{{ notice.message }}</div>
+  <div class="empty-state" *ngIf="!loading && !bookings.length">
+    <span class="empty-icon" aria-hidden="true">✦</span>
+    <h3>Your next journey is waiting</h3>
+    <p>You haven't booked a trip yet. Explore available trips to get started.</p>
+    <button class="button button-primary" (click)="navigate.emit('search')">Find a trip</button>
+  </div>
+  <div class="booking-list" *ngIf="bookings.length">
+    <article class="booking-card" *ngFor="let booking of bookings">
+      <div class="booking-route">
+        <span>{{ booking.route.origin }}</span><span class="booking-arrow" aria-hidden="true">→</span><span>{{ booking.route.destination }}</span>
+      </div>
+      <div class="booking-info">
+        <span>{{ booking.route.departureAt | date:'EEE, d MMM y · h:mm a' }}</span>
+        <span>{{ booking.seats }} {{ booking.seats === 1 ? 'seat' : 'seats' }}</span>
+        <span>Booked {{ booking.createdAt | date:'d MMM y' }}</span>
+        <span *ngIf="isAdmin">Customer: {{ customerName(booking) }}</span>
+      </div>
+      <div class="booking-actions">
+        <strong class="booking-total">{{ booking.total | currency:'INR':'symbol-narrow':'1.0-0' }}</strong>
+        <span class="booking-status" [class.cancelled]="booking.status === 'cancelled'">
+          {{ booking.status === 'cancelled' ? 'Cancelled' : 'Confirmed' }}
+        </span>
+        <button
+          class="button button-outline cancel-button"
+          *ngIf="booking.status === 'confirmed' && isUpcoming(booking)"
+          [disabled]="cancelingId === booking._id"
+          (click)="requestCancellation(booking)">
+          Cancel booking
+        </button>
+      </div>
+    </article>
+  </div>
+</section>
+
+<dialog
+  #cancelDialog
+  class="cancel-dialog"
+  aria-labelledby="cancel-dialog-title"
+  (cancel)="preventCloseWhileCancelling($event)"
+  (close)="onDialogClosed()">
+  <div class="cancel-dialog-content" *ngIf="bookingToCancel as booking">
+    <button
+      class="cancel-dialog-close"
+      type="button"
+      aria-label="Close cancellation dialog"
+      [disabled]="cancelingId !== null"
+      (click)="dismissCancellation()">×</button>
+    <span class="cancel-dialog-icon" aria-hidden="true">!</span>
+    <p class="eyebrow">BOOKING CANCELLATION</p>
+    <h2 id="cancel-dialog-title">Cancel this booking?</h2>
+    <p class="cancel-dialog-route">{{ booking.route.origin }} <span aria-hidden="true">→</span> {{ booking.route.destination }}</p>
+    <p class="cancel-dialog-copy">
+      Your booking for {{ booking.seats }} {{ booking.seats === 1 ? 'seat' : 'seats' }} will be cancelled and those seats will be available again.
+    </p>
+    <div class="notice notice-error" role="alert" *ngIf="cancelError">{{ cancelError }}</div>
+    <div class="cancel-dialog-actions">
+      <button class="button button-outline" type="button" [disabled]="cancelingId !== null" (click)="dismissCancellation()">Keep booking</button>
+      <button
+        class="button button-danger confirm-cancel-button"
+        type="button"
+        [disabled]="cancelingId !== null"
+        (click)="confirmCancellation()">
+        {{ cancelingId === booking._id ? 'Cancelling…' : 'Yes, cancel booking' }}
+      </button>
+    </div>
+  </div>
+</dialog>

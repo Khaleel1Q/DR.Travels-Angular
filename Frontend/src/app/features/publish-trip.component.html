@@ -1,0 +1,42 @@
+<section class="auth-section publish-section">
+  <div class="auth-aside">
+    <p class="eyebrow">DRIVER DASHBOARD</p>
+    <h1>Put your next trip on the map.</h1>
+    <p>Share your route and departure details with travelers. Available seats update automatically as bookings come in.</p>
+    <div class="auth-benefit"><span>01</span> Add your vehicle and departure time</div>
+    <div class="auth-benefit"><span>02</span> Set a fare and available seats</div>
+  </div>
+  <div class="auth-card">
+    <p class="eyebrow">NEW JOURNEY</p>
+    <h2>Publish a trip</h2>
+    <div class="notice" [class.notice-error]="notice.type === 'error'" [class.notice-success]="notice.type === 'success'" role="alert" *ngIf="notice">{{ notice.message }}</div>
+    <form (ngSubmit)="publish()">
+      <label>From
+        <input name="trip-origin" [(ngModel)]="origin" required maxlength="100" placeholder="Departure city" />
+      </label>
+      <label>To
+        <input name="trip-destination" [(ngModel)]="destination" required maxlength="100" placeholder="Destination city" />
+      </label>
+      <label>Departure
+        <input name="trip-departure" type="datetime-local" [(ngModel)]="departureAt" required [min]="today + 'T00:00'" />
+      </label>
+      <label>Journey duration
+        <input name="trip-duration" [(ngModel)]="duration" required maxlength="100" placeholder="e.g. 3h 15m" />
+      </label>
+      <label>Vehicle
+        <input name="trip-vehicle" [(ngModel)]="vehicle" required maxlength="100" placeholder="e.g. AC Coach" />
+      </label>
+      <div class="form-pair">
+        <label>Fare per seat (₹)
+          <input name="trip-price" type="number" [(ngModel)]="price" required min="0" step="1" />
+        </label>
+        <label>Available seats
+          <input name="trip-seats" type="number" [(ngModel)]="availableSeats" required min="1" max="100" step="1" />
+        </label>
+      </div>
+      <button class="button button-primary full-button" [disabled]="loading">
+        {{ loading ? 'Publishing…' : 'Publish trip' }}
+      </button>
+    </form>
+  </div>
+</section>

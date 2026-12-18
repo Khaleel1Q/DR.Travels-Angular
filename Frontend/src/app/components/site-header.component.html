@@ -1,0 +1,17 @@
+<header class="site-header">
+  <a class="brand" href="#" (click)="navigate.emit('search'); $event.preventDefault()" aria-label="Dr. Travels home">
+    <img src="dr-travels-logo.png" alt="" />
+    <span>Dr. Travels</span>
+  </a>
+  <nav aria-label="Main navigation">
+    <button class="nav-link" [class.active]="view === 'search'" (click)="navigate.emit('search')">Find a trip</button>
+    <button class="nav-link" *ngIf="user" [class.active]="view === 'bookings'" (click)="showBookings.emit()">
+      {{ user.role === 'admin' ? 'Manage bookings' : 'My bookings' }}
+    </button>
+    <button class="nav-link" *ngIf="user?.role === 'driver' || user?.role === 'admin'" [class.active]="view === 'publish'" (click)="navigate.emit('publish')">Publish a trip</button>
+    <span class="user-label" *ngIf="user">Hi, {{ user.name }}</span>
+    <button class="button button-outline" *ngIf="!user" (click)="navigate.emit('login')">Sign in</button>
+    <button class="button button-dark" *ngIf="!user" (click)="navigate.emit('register')">Create account</button>
+    <button class="button button-outline" *ngIf="user" (click)="signOut.emit()">Sign out</button>
+  </nav>
+</header>

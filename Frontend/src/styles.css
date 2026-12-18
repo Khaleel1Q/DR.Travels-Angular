@@ -1,0 +1,39 @@
+:root {
+  color-scheme: light;
+  font-family: 'Segoe UI', sans-serif;
+  color: #172321;
+  background: #f7f8f6;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  font-optical-sizing: auto;
+  font-weight: 400;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; min-width: 320px; }
+button, input, select { font: inherit; }
+button { cursor: pointer; }
+button:disabled { cursor: wait; opacity: .68; }
+a { color: inherit; text-decoration: none; }
+
+.cancel-dialog { width: min(440px, calc(100vw - 32px)); max-width: none; padding: 0; border: 1px solid #e6ebe8; border-radius: 16px; color: #172321; box-shadow: 0 24px 80px #10271f40; }
+.cancel-dialog::backdrop { background: #10251fc2; backdrop-filter: blur(3px); }
+.cancel-dialog-content { position: relative; padding: 30px; }
+.cancel-dialog-close { position: absolute; top: 16px; right: 17px; width: 30px; height: 30px; border: 0; border-radius: 50%; color: #74817b; background: #f2f5f3; font-size: 20px; line-height: 1; }
+.cancel-dialog-icon { display: grid; width: 42px; height: 42px; place-items: center; margin-bottom: 20px; border-radius: 13px; color: #b94d3b; background: #fff0ed; font: 800 20px 'Manrope', sans-serif; }
+.cancel-dialog-content .eyebrow { margin-bottom: 7px; }
+.cancel-dialog-content h2 { margin: 0; font: 700 22px 'Manrope', sans-serif; letter-spacing: -.5px; }
+.cancel-dialog-route { margin: 16px 0 8px; color: #263a32; font: 700 14px 'Manrope', sans-serif; }
+.cancel-dialog-route span { padding: 0 5px; color: #16856a; }
+.cancel-dialog-copy { color: #6f7c76; font-size: 12px; line-height: 1.65; }
+.cancel-dialog-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 23px; }
+.button-danger { color: #fff; background: #b94d3b; }
+.button-danger:hover:not(:disabled) { background: #983d30; }
+
+@media (max-width: 680px) {
+  .cancel-dialog-content { padding: 25px 20px 20px; }
+  .cancel-dialog-actions { flex-direction: column-reverse; }
+  .cancel-dialog-actions .button { width: 100%; }
+}

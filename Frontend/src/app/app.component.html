@@ -1,0 +1,43 @@
+<app-site-header
+  [user]="auth.currentUser"
+  [view]="view"
+  (navigate)="navigate($event)"
+  (showBookings)="showBookings()"
+  (signOut)="signOut()">
+</app-site-header>
+
+<main>
+  <app-trip-search
+    *ngIf="view === 'search'"
+    [filters]="searchFilters"
+    [notice]="notice"
+    (filtersChange)="searchFilters = $event"
+    (noticeChange)="notice = $event"
+    (navigate)="navigate($event)">
+  </app-trip-search>
+
+  <app-auth-page
+    *ngIf="view === 'login' || view === 'register'"
+    [mode]="view"
+    [notice]="notice"
+    (modeChange)="setAuthMode($event)"
+    (noticeChange)="notice = $event"
+    (authenticated)="onAuthenticated()">
+  </app-auth-page>
+
+  <app-bookings-page
+    *ngIf="view === 'bookings'"
+    [notice]="notice"
+    (noticeChange)="notice = $event"
+    (navigate)="navigate($event)">
+  </app-bookings-page>
+
+  <app-publish-trip
+    *ngIf="view === 'publish' && (auth.currentUser?.role === 'driver' || auth.currentUser?.role === 'admin')"
+    [notice]="notice"
+    (noticeChange)="notice = $event"
+    (published)="onTripPublished($event)">
+  </app-publish-trip>
+</main>
+
+<app-site-footer [currentYear]="currentYear"></app-site-footer>
