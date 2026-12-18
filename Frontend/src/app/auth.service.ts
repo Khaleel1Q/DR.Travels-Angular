@@ -2,6 +2,7 @@ import { Injectable, inject } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable, tap } from 'rxjs';
 import { AuthResponse, RegistrationRole, User } from './travel.models';
+import { environment } from '../environments/environment';
 
 const TOKEN_KEY = 'dr-travels-token';
 const USER_KEY = 'dr-travels-user';
@@ -12,12 +13,12 @@ export class AuthService {
   currentUser: User | null = this.readUser();
 
   register(name: string, email: string, password: string, role: RegistrationRole): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>('/api/auth/register', { name, email, password, role })
+    return this.http.post<AuthResponse>(`${environment.apiBaseUrl}/auth/register`, { name, email, password, role })
       .pipe(tap((response) => this.saveSession(response)));
   }
 
   login(email: string, password: string): Observable<AuthResponse> {
-    return this.http.post<AuthResponse>('/api/auth/login', { email, password })
+    return this.http.post<AuthResponse>(`${environment.apiBaseUrl}/auth/login`, { email, password })
       .pipe(tap((response) => this.saveSession(response)));
   }
 

@@ -4,6 +4,8 @@ Angular 21 standalone application for trip search, account access, seat booking,
 
 Run `npm install` and then `npm start` from this directory. The development server is available at `http://localhost:4200` and proxies `/api` requests to the backend on port 3000.
 
+Production builds use the API at `https://dr-travels-be.onrender.com/api`; development builds continue to use the local proxy.
+
 ## Component layout
 
 - `src/app/app.component.*` — application shell and feature navigation
