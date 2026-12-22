@@ -12,10 +12,16 @@
     <div class="notice" [class.notice-error]="notice.type === 'error'" [class.notice-success]="notice.type === 'success'" role="alert" *ngIf="notice">{{ notice.message }}</div>
     <form (ngSubmit)="publish()">
       <label>From
-        <input name="trip-origin" [(ngModel)]="origin" required maxlength="100" placeholder="Departure city" />
+        <select name="trip-origin" [(ngModel)]="origin" required>
+          <option value="">Departure city</option>
+          <option *ngFor="let city of cities" [value]="city" [disabled]="city === destination">{{ city }}</option>
+        </select>
       </label>
       <label>To
-        <input name="trip-destination" [(ngModel)]="destination" required maxlength="100" placeholder="Destination city" />
+        <select name="trip-destination" [(ngModel)]="destination" required>
+          <option value="">Destination city</option>
+          <option *ngFor="let city of cities" [value]="city" [disabled]="city === origin">{{ city }}</option>
+        </select>
       </label>
       <label>Departure
         <input name="trip-departure" type="datetime-local" [(ngModel)]="departureAt" required [min]="today + 'T00:00'" />

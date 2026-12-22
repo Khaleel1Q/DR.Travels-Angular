@@ -21,6 +21,7 @@ describe('AppComponent', () => {
   it('should render the Dr. Travels home page', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
+    httpTestingController.expectOne('/api/routes/cities').flush(['Bengaluru', 'Mysuru', 'Chennai']);
     httpTestingController.expectOne('/api/routes').flush([]);
     const compiled = fixture.nativeElement as HTMLElement;
     expect(compiled.querySelector('.brand')?.textContent).toContain('Dr. Travels');

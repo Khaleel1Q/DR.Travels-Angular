@@ -23,6 +23,7 @@ export class TripSearchComponent implements OnInit {
   @Output() navigate = new EventEmitter<PageView>();
 
   readonly today = new Date().toISOString().slice(0, 10);
+  cities: string[] = [];
   routes: TravelRoute[] = [];
   seatCounts: Record<string, number> = {};
   from = '';
@@ -34,6 +35,14 @@ export class TripSearchComponent implements OnInit {
     this.from = this.filters.from;
     this.to = this.filters.to;
     this.travelDate = this.filters.date;
+    this.travel.getCities().subscribe({
+      next: (cities) => {
+        this.cities = cities;
+      },
+      error: () => {
+        this.cities = [];
+      }
+    });
     this.searchTrips(false);
   }
 

@@ -8,6 +8,10 @@ import { environment } from '../environments/environment';
 export class TravelService {
   private readonly http = inject(HttpClient);
 
+  getCities(): Observable<string[]> {
+    return this.http.get<string[]>(`${environment.apiBaseUrl}/routes/cities`);
+  }
+
   searchRoutes(from: string, to: string, date: string): Observable<TravelRoute[]> {
     let params = new HttpParams();
     if (from.trim()) params = params.set('from', from.trim());

@@ -1,9 +1,18 @@
 const express = require('express');
-const mongoose = require('mongoose');
+const City = require('../models/City');
 const TravelRoute = require('../models/TravelRoute');
 const requireAuth = require('../middleware/requireAuth');
 
 const router = express.Router();
+
+router.get('/cities', async (req, res, next) => {
+  try {
+    const cities = await City.find().sort({ name: 1 }).select('name -_id');
+    return res.json(cities.map((city) => city.name));
+  } catch (error) {
+    return next(error);
+  }
+});
 
 router.get('/', async (req, res, next) => {
   try {

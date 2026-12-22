@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Input, Output, inject } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output, inject } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { AppNotice, SearchFilters } from '../page.models';
 import { NewTravelRoute } from '../travel.models';
@@ -11,7 +11,7 @@ import { TravelService } from '../travel.service';
   imports: [CommonModule, FormsModule],
   templateUrl: './publish-trip.component.html'
 })
-export class PublishTripComponent {
+export class PublishTripComponent implements OnInit {
   private readonly travel = inject(TravelService);
 
   @Input() notice: AppNotice | null = null;
@@ -19,6 +19,7 @@ export class PublishTripComponent {
   @Output() published = new EventEmitter<SearchFilters>();
 
   readonly today = new Date().toISOString().slice(0, 10);
+  cities: string[] = [];
   origin = '';
   destination = '';
   departureAt = '';
@@ -27,6 +28,17 @@ export class PublishTripComponent {
   availableSeats = 20;
   vehicle = '';
   loading = false;
+
+  ngOnInit(): void {
+    this.travel.getCities().subscribe({
+      next: (cities) => {
+        this.cities = cities;
+      },
+      error: () => {
+        this.cities = [];
+      }
+    });
+  }
 
   publish(): void {
     const route: NewTravelRoute = {

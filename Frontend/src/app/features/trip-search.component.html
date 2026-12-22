@@ -12,10 +12,16 @@
     </div>
     <form class="search-form" (ngSubmit)="searchTrips()">
       <label>From
-        <input name="from" [(ngModel)]="from" placeholder="Leaving from" autocomplete="address-level2" />
+        <select name="from" [(ngModel)]="from">
+          <option value="">Leaving from</option>
+          <option *ngFor="let city of cities" [value]="city" [disabled]="city === to">{{ city }}</option>
+        </select>
       </label>
       <label>To
-        <input name="to" [(ngModel)]="to" placeholder="Going to" autocomplete="address-level2" />
+        <select name="to" [(ngModel)]="to">
+          <option value="">Going to</option>
+          <option *ngFor="let city of cities" [value]="city" [disabled]="city === from">{{ city }}</option>
+        </select>
       </label>
       <label>Travel date
         <input name="date" type="date" [min]="today" [(ngModel)]="travelDate" />
